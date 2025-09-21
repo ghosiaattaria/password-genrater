@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+ <div class="card" role="application" aria-labelledby="title">
+    <main>
+      <header>
+        <h1 id="title">Password Generator</h1>
+        <p>Strong, responsive and simple — length, chars, strength meter & copy.</p>
+      </header>
+
+      <section style="margin-top:14px;">
+        <!-- Output -->
+        <div class="output" aria-live="polite">
+          <input id="password" class="pw-text" readonly value="" aria-label="Generated password">
+          <button id="toggleShow" class="btn btn-ghost" title="Show / hide password">Show</button>
+          <button id="copyBtn" class="btn btn-primary" title="Copy password">Copy</button>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls" aria-hidden="false">
+          <div class="row">
+            <label class="small">Length</label>
+            <div class="range-wrap">
+              <input id="lenRange" type="range" min="6" max="64" value="16" aria-label="Password length">
+              <div class="len-bubble" id="lenVal">16</div>
+            </div>
+            <div style="margin-left:auto; display:flex; gap:8px;">
+              <button class="btn btn-ghost" data-quick="12">Quick 12</button>
+              <button class="btn btn-ghost" data-quick="16">Secure 16</button>
+              <button class="btn btn-ghost" data-quick="32">Extra 32</button>
+            </div>
+          </div>
+
+          <div class="row toggles" role="group" aria-label="Character sets">
+            <label class="toggle on"><input type="checkbox" id="upper" checked> Uppercase</label>
+            <label class="toggle on"><input type="checkbox" id="lower" checked> Lowercase</label>
+            <label class="toggle on"><input type="checkbox" id="numbers" checked> Numbers</label>
+            <label class="toggle on"><input type="checkbox" id="symbols" checked> Symbols</label>
+          </div>
+
+          <div class="row" style="margin-top:6px;">
+            <button id="generateBtn" class="btn btn-primary" style="flex:1">Generate Password</button>
+            <button id="clearBtn" class="btn btn-ghost">Clear</button>
+          </div>
+
+          <div class="small" style="margin-top:8px;">Tip: For important accounts use at least 12–16 characters and include numbers + symbols.</div>
+        </div>
+
+        <footer>
+          <span class="small">Made with ♥ — responsive HTML/CSS/JS</span>
+        </footer>
+      </section>
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>

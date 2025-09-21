@@ -1,0 +1,137 @@
+:root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#10b981; /* green */
+      --danger:#ef4444;
+      --glass: rgba(255,255,255,0.85);
+      --shadow: 0 8px 24px rgba(16,24,40,0.08);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg),#ffffff);
+      color: #111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    /* ---------- Card ---------- */
+    .card{
+      width:100%;
+      max-width:980px;
+      background:var(--card);
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      padding:20px;
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:20px;
+      align-items:start;
+    }
+
+    /* For small screens stack */
+    @media (max-width:880px){
+      .card{ grid-template-columns: 1fr; padding:16px; }
+    }
+
+    header h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing:-0.2px;
+    }
+    header p{ margin:6px 0 0; color:var(--muted); font-size:13px; }
+
+    /* ---------- Generator UI ---------- */
+    .output{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      background:#f3f4f6;
+      padding:12px;
+      border-radius:10px;
+      border:1px solid #e6e9ee;
+    }
+    .pw-text{
+      flex:1;
+      font-family: var(--mono);
+      font-size:16px;
+      overflow:hidden;
+      white-space:nowrap;
+      text-overflow:ellipsis;
+      padding-right:6px;
+      border:none;
+      background:transparent;
+    }
+
+    .btn{
+      border: none;
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:13px;
+    }
+    .btn-primary{ background:var(--accent); color:white; }
+    .btn-ghost{ background:transparent; border:1px solid #e6e9ee; color:inherit; }
+
+    .controls{ margin-top:16px; display:grid; gap:12px; }
+    .row{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+
+    .range-wrap{ display:flex; gap:12px; align-items:center; width:100%; }
+    input[type="range"]{ flex:1; appearance:none; height:6px; border-radius:999px; background:#e6e6e6; }
+    input[type="range"]::-webkit-slider-thumb{ -webkit-appearance:none; width:18px;height:18px;border-radius:50%; background:var(--accent); border:3px solid #fff; box-shadow:0 2px 6px rgba(16,24,40,0.12) }
+    .len-bubble{ min-width:40px; text-align:right; font-weight:600; }
+
+    .toggles{ display:flex; gap:8px; flex-wrap:wrap; }
+    .toggle{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:10px;
+      border:1px solid #e6e9ee;
+      cursor:pointer;
+      user-select:none;
+      font-size:13px;
+    }
+    .toggle input{ display:none; }
+    .toggle.on{ background:linear-gradient(90deg,#ecfdf5,#f0fdf4); border-color:#d1fae5; color: #065f46; }
+
+    /* ---------- Strength Sidebar ---------- */
+    aside{
+      background:linear-gradient(180deg,#fbfeff, #ffffff);
+      padding:16px;
+      border-radius:12px;
+      border:1px solid #f0f3f7;
+    }
+    .meter{
+      height:12px;
+      background:#eef2f7;
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .meter > i{
+      display:block;
+      height:100%;
+      width:0%;
+      transition:width 260ms ease;
+    }
+    .stat{ display:flex; justify-content:space-between; color:var(--muted); font-size:13px; margin-top:8px; }
+
+    ul.tips{ padding-left:18px; margin:12px 0 0; color:var(--muted); font-size:13px; }
+    .quick-actions{ margin-top:12px; display:flex; gap:8px; flex-direction:column; }
+
+    /* ---------- footer ---------- */
+    footer{ margin-top:14px; color:var(--muted); font-size:12px; text-align:center; }
+
+    /* small improvements */
+    .small{ font-size:13px; color:var(--muted); }
+    .copy-feedback{ font-size:13px; color:#065f46; margin-left:6px; font-weight:600; }
